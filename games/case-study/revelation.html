@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="Case study — Revelation: Fallen, a first-person puzzle shooter built as a standalone desktop app with an in-game Level Forge editor and a Blender asset pipeline.">
+  <title>Revelation — Case Study — Pixelagent</title>
+  <link rel="icon" href="../../assets/images/favicon-96x96.png">
+  <link rel="stylesheet" href="../../assets/css/pixelagent-catalogue.css">
+  <link rel="stylesheet" href="../../assets/css/pixelagent-access.css">
+  <link rel="stylesheet" href="../../assets/css/pixelagent-holy-tools.css">
+</head>
+
+<body>
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+  <header class="site-header" data-header><a class="brand" href="../../index.html"><span class="brand-mark"><canvas
+          id="logo-canvas" width="52" height="52"></canvas></span><span
+        class="brand-word">PIXEL<span>AGENT</span></span></a><button class="nav-toggle" type="button"
+      aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Open
+        navigation</span></button>
+    <nav class="site-nav" id="site-nav"><a href="../../index.html#work">Work</a><a href="../../games.html">Games</a><a
+        href="../../software.html">Tools</a><a href="../../stories.html">Stories</a><a
+        href="../../websites.html">Apps</a><a href="../../about.html">About</a></nav><a class="header-cta"
+      href="../../contact.html">Start a project ↗</a>
+  </header>
+  <main>
+
+    <section class="inner-hero">
+      <div class="hero-grid"></div><canvas class="page-canvas" aria-hidden="true"></canvas>
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="inner-title">
+        <p class="eyebrow reveal"><span></span> Case study — First-person puzzle shooter</p>
+        <h1 class="reveal">Revelation<br><em>Fallen.</em></h1>
+        <p class="reveal">A first-person puzzle shooter built as a standalone desktop app. Shoot to solve, collect
+          scrolls, hit your objectives — and build the levels yourself, inside the game.</p>
+        <div class="case-actions" style="margin-top:2.2rem"><a class="mini-button reveal" href="../../contact.html"
+            data-source-access="https://github.com/purna/Revelation/tree/main/revelation-fallen/desktop"
+            data-access-project="Revelation" aria-haspopup="dialog">Request source access ↗</a><a
+            class="mini-button reveal" href="../../games.html">Back to Games ↑</a></div>
+      </div>
+    </section>
+
+    <nav class="catalogue-nav"><a href="#brief">Brief</a><a href="#game-tour">Game tour</a><a
+        href="#systems">Systems</a><a href="#forge-tools">Forge tools</a><a href="#pipeline">Build pipeline</a><a
+        href="#stack">Stack</a></nav>
+
+    <section class="studio-intro" id="brief">
+      <div>
+        <p class="eyebrow"><span></span> The idea</p>
+        <h2>Shoot to<br><em>solve.</em></h2>
+      </div>
+      <p>Revelation: Fallen started with a simple inversion: what if the gun in a first-person game was not the
+        answer, but the question? Every level is a shooting puzzle — your shot type matters, where it lands matters,
+        and the room reacts. Wrapped around that is a quiet expedition: collect scrolls, complete objectives, and
+        survive the courts where Ember Imps throw stones back. When the built-in levels run out, the game hands you
+        the editor that built them.</p>
+    </section>
+
+    <section class="case-list" id="game-tour">
+
+      <div class="case">
+        <div class="case-media">
+          <picture>
+            <source srcset="../../assets/images/games/revelation.webp" type="image/webp"><img
+              src="../../assets/images/games/revelation.webp" alt="Revelation: Fallen courtyard at dusk with tower,
+              water pool and rising moon" width="1227" height="688" loading="lazy">
+          </picture>
+        </div>
+        <div class="case-copy">
+          <span class="case-index">00 / The courtyard</span>
+          <h2>Rooms with<br>a mood.</h2>
+          <p>Every court is a composed space — towers, pools, crates and a low horizon under a dusk sky. Rooms are
+            generated from a seeded system, so each visit shuffles the furniture while keeping the silhouette of the
+            world.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-media">
+          <picture>
+            <source srcset="../../assets/images/games/revelation-hud.webp" type="image/webp"><img
+              src="../../assets/images/games/revelation-hud.webp"
+              alt="Revelation: Fallen HUD with play controls, shot type selector, quest panel and forge buttons"
+              width="1440" height="864" loading="lazy">
+          </picture>
+        </div>
+        <div class="case-copy">
+          <span class="case-index">01 / HUD &amp; controls</span>
+          <h2>One bar.<br>Everything.</h2>
+          <p>A single top bar runs the game: play, level select, shot type, sound, respawn and pause. The quest panel
+            tracks shots, scrolls and objectives, the map is one key away — <kbd>M</kbd> — and <kbd>Esc</kbd> frees the cursor for the
+            tools. WASD move · mouse aim · click shoot · space jump.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="tool-section" id="systems">
+      <div class="tool-section-head">
+        <h2>Core Systems</h2><span class="tool-count">Play loop</span>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">◎</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / Puzzle</span>
+            <h3>Shooting Puzzles</h3>
+            <p>Every level is solved with the weapon, not against it. Shot types are swappable — balls and more — and
+              targets react to what hits them, where and in what order.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">✦</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / Progress</span>
+            <h3>Scrolls &amp; Objectives</h3>
+            <p>Scrolls to collect, objectives to complete, and a puzzle gate per level: solving unlocks the next. The
+              quest panel keeps the current goal on screen.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">◈</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / World</span>
+            <h3>Seeded Rooms</h3>
+            <p>Courts are populated by a seeded generator — deterministic per run, different between runs. Enemy
+              placement follows the same discipline: 1–4 Ember Imps scattered on clear ground in every room.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">♨</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / Threat</span>
+            <h3>Ember Imps</h3>
+            <p>Small imps built from the Ash Demon model. They hurl stones that hurt — every dodge and every piece of
+              cover in a court exists because of them.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">⌬</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / Traversal</span>
+            <h3>Map &amp; Metroidvania</h3>
+            <p>Room progress is tracked on a map (`M`) in a metroidvania structure — rooms connect, gates unlock and
+              the generator can grow the whole thing into a connected world.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">✎</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Engine / Quest</span>
+            <h3>Quest System</h3>
+            <p>A data-driven quest layer gives each area a current instruction — from the tutorial's "Move and look
+              around" to collected-object chains — with its own proposal docs and HUD wiring.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tool-section holy-tools" id="forge-tools" aria-labelledby="forge-tools-title">
+      <div class="tool-section-head">
+        <div>
+          <p class="eyebrow"><span></span> Behind the scenes</p>
+          <h2 id="forge-tools-title">The tools behind<br>the game.</h2>
+        </div>
+      </div>
+      <p class="holy-tools-intro">Revelation ships with its own workshop. The forges that built the shipped levels live
+        inside the game itself, and the pipeline that made the assets lives beside the code.</p>
+      <div class="holy-tools-grid">
+        <article class="holy-tool">
+          <a class="holy-tool-image" href="../../assets/images/games/revelation-hud.webp" target="_blank" rel="noopener"
+            aria-label="View full screenshot: the forge menu inside Revelation: Fallen"><img
+              src="../../assets/images/games/revelation-hud.webp"
+              alt="Revelation: Fallen menu showing Level Forge, Metroidvania Gen, Puzzle Forge and Level Puzzle buttons"
+              width="1440" height="864" loading="lazy"></a>
+          <div class="holy-tool-copy"><span class="tool-status released">In-game editor</span>
+            <h3>Level Forge</h3>
+            <p>Build rooms while the game is running. Objects take event-driven behaviours — interact, enter radius,
+              hit, room load, timer, item collected, low health — and each behaviour runs an ordered list of actions.
+              Legacy object triggers still load, so nothing in older levels breaks.</p>
+          </div>
+        </article>
+        <article class="holy-tool">
+          <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">World builder</span>
+            <h3>Metroidvania Gen</h3>
+            <p>Grow disconnected courts into a connected map: generated rooms, locked gates and a progress-tracked
+              layout you can explore room by room.</p>
+          </div>
+        </article>
+        <article class="holy-tool">
+          <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">Puzzle authoring</span>
+            <h3>Puzzle Forge</h3>
+            <p>Author and iterate shooting puzzles without touching code, and test them immediately through the Level
+              Puzzle runner.</p>
+          </div>
+        </article>
+        <article class="holy-tool">
+          <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">Design doc</span>
+            <h3>Puzzle Design Workbook</h3>
+            <p>A spreadsheet-driven design file (Revelation_Puzzle_Design.xlsx) tracks each puzzle's intent before it
+              becomes a level — design first, forge second.</p>
+          </div>
+        </article>
+        <article class="holy-tool">
+          <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">Asset pipeline</span>
+            <h3>Blender Workshop</h3>
+            <p>A Python script library builds the game's props: procedural textures, courtyard dressing, prop restyling
+              and simplification, GLB export and texture optimisation — from Blender catalogue straight to
+              game-ready assets.</p>
+          </div>
+        </article>
+        <article class="holy-tool">
+          <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">Ship tooling</span>
+            <h3>Build &amp; Test Harness</h3>
+            <p>One-click build scripts for macOS and Windows, a packaged smoke test that launches the real app and
+              captures a startup screenshot, physics regression tests, and a strict TypeScript gate across browser,
+              tools and Electron code.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tool-section" id="pipeline">
+      <div class="tool-section-head">
+        <h2>One Codebase, Every Shelf</h2><span class="tool-count">Platforms</span>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">◆</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Verified</span>
+            <h3>macOS</h3>
+            <p>Packaged Electron app for Apple Silicon — builds, packages and passes an automated startup smoke test
+              with a captured screenshot.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">W</div>
+          </div>
+          <div class="tool-body"><span class="tool-status prototype">Windows x64</span>
+            <h3>Downloader Build</h3>
+            <p>A portable Windows EXE that ships light and downloads its assets from the repo on first launch, then
+              runs fully offline after that.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">W</div>
+          </div>
+          <div class="tool-body"><span class="tool-status released">Web / Student</span>
+            <h3>Student Web Version</h3>
+            <p>A student-mode web build with its own zip packaging — the same game, deployable to a browser for
+              classrooms.</p>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-media">
+            <div class="tool-symbol" aria-hidden="true">A</div>
+          </div>
+          <div class="tool-body"><span class="tool-status prototype">Android</span>
+            <h3>Android Build</h3>
+            <p>An asset-sync script keeps the Android project in step with the game content, built straight from
+              Android Studio.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="principles" id="impact">
+      <h2>By the numbers</h2>
+      <div class="impact-grid">
+        <div><strong>6</strong><small>Behaviour events in Level Forge</small></div>
+        <div><strong>1–4</strong><small>Ember Imps per room, seeded</small></div>
+        <div><strong>4</strong><small>Target platforms</small></div>
+        <div><strong>3</strong><small>Forges inside the game</small></div>
+      </div>
+      <div class="principle-grid" style="margin-top:4rem">
+        <div class="principle"><span>01 — Idea</span>
+          <h3>The gun is the puzzle</h3>
+          <p>First-person shooting reframed as problem solving — shot type, placement and sequence over reflexes.</p>
+        </div>
+        <div class="principle"><span>02 — Craft</span>
+          <h3>Tools ship with the game</h3>
+          <p>Level Forge, Puzzle Forge and the generators are part of the product, not hidden dev-only utilities.</p>
+        </div>
+        <div class="principle"><span>03 — Discipline</span>
+          <h3>Verified, not assumed</h3>
+          <p>TypeScript gates, physics regression tests and a packaged smoke test with screenshot evidence before any
+            build is called done.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="client-wall" id="stack">
+      <h2>Technical stack</h2>
+      <div class="client-list">
+        <span>TypeScript</span><span>Three.js</span><span>three-mesh-bvh</span><span>Vite</span><span>Electron</span><span>@electron/packager</span><span>Blender</span><span>Python</span><span>Gradle</span><span>Vitest</span><span>GSAP</span><span>lil-gui</span><span>Android</span>
+      </div>
+      <div class="source-panel"><a href="../../contact.html"
+          data-source-access="https://github.com/purna/Revelation/tree/main/revelation-fallen/desktop"
+          data-access-project="Revelation" aria-haspopup="dialog">Request source access ↗</a></div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-identity">
+      <a class="brand footer-brand" href="../../index.html"><span class="brand-pixel" aria-hidden="true"></span><span
+          class="brand-word">PIXEL<span>AGENT</span></span></a>
+      <p>Independent creative technology studio<br>Brighton, UK</p>
+    </div>
+    <div class="footer-context">
+      <span>Case study — Revelation</span>
+      <a href="../../games.html">Back to Games ↑</a>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../terms.html">Terms</a>
+    </nav>
+    <ul class="social-links">
+      <li><a href="https://github.com/pixelagent" target="_blank" rel="noopener" aria-label="Pixelagent on GitHub"><svg
+            class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor"
+              d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z" />
+          </svg></a></li>
+      <li><a href="https://www.instagram.com/pixelagent" target="_blank" rel="noopener" aria-label="Pixelagent on Instagram"><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="12" cy="12" r="3.6"></circle><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"></circle></svg></a></li>
+    </ul>
+    <small class="footer-copyright"><span>© 2026 Pixelagent</span><span>Design / code / story / play</span></small>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../../assets/js/pixelagent-pages.js"></script>
+  <script src="../../assets/js/pixelagent-access.js"></script>
+</body>
+
+</html>
