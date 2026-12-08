@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
-    content="Case study — Mana, an isometric survival sim of the Exodus: twelve tribes, manna quotas, waterskins, the Pillar of Cloud and Fire, and forty years in the wilderness.">
-  <title>Mana — Case Study — Pixelagent</title>
+    content="Manna is an isometric Exodus survival and camp management game. Follow the Pillar as Moses, organise twelve tribes and decide how to build and defend the camp.">
+  <title>Manna — Case Study — Pixelagent</title>
   <link rel="icon" href="../../assets/images/favicon-96x96.png">
   <link rel="stylesheet" href="../../assets/css/pixelagent-catalogue.css">
   <link rel="stylesheet" href="../../assets/css/pixelagent-access.css">
@@ -16,37 +16,25 @@
 <body>
   <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
   <style>
-    .kbd {
-      font-family: var(--font-mono, monospace);
-      font-size: .82em;
-      padding: .1em .45em;
-      border: 1px solid var(--border, rgba(255, 255, 255, .2));
-      border-radius: 5px
+    .manna-shot {
+      display: block;
+      border-bottom: 1px solid var(--line);
     }
 
-    .tribe-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-      gap: 8px;
-      margin-top: 1.2rem
+    .manna-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
-    .tribe-strip span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: .8rem;
-      padding: 6px 10px;
-      border: 1px solid var(--border, rgba(255, 255, 255, .15));
-      border-radius: var(--radius, 10px);
-      background: var(--card, rgba(255, 255, 255, .03))
+    .manna-tour {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .tribe-strip i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex: 0 0 auto
+    @media (max-width: 640px) {
+      .manna-tour {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
   <header class="site-header" data-header><a class="brand" href="../../index.html"><span class="brand-mark"><canvas
@@ -60,250 +48,102 @@
       href="../../contact.html">Start a project ↗</a>
   </header>
   <main>
-
     <section class="inner-hero">
       <div class="hero-grid"></div><canvas class="page-canvas" aria-hidden="true"></canvas>
       <div class="hero-noise" aria-hidden="true"></div>
       <div class="hero-feature" aria-hidden="true">
-        <picture>
-          <source srcset="../../assets/images/games/mana.webp" type="image/webp"><img
-            src="../../assets/images/games/mana.webp" alt="Manna v2 isometric title screen"
-            style="width:100%;height:auto;display:block;filter:drop-shadow(0 20px 50px rgba(0,0,0,.5))">
-        </picture>
+        <img src="../../assets/images/games/manna-world.webp" alt="" width="1280" height="720"
+          style="width:100%;height:auto;display:block">
       </div>
       <div class="inner-title">
-        <p class="eyebrow reveal"><span></span> Case study — Isometric survival sim</p>
-        <h1 class="reveal">Forty<br><em>years.</em></h1>
-        <p class="reveal">Lead Israel through the wilderness. Gather manna, find water, keep the camp warm and the
-          faith alive — one month, one year, one station at a time.</p>
-        <div class="case-actions" style="margin-top:2.2rem"><a class="mini-button reveal"
-            href="https://purna.github.io/Mana/" target="_blank" rel="noopener">Play v2 ↗</a><a
-            class="mini-button reveal" href="https://github.com/purna/Mana" target="_blank" rel="noopener">View source
-            ↗</a><a class="mini-button reveal" href="../../games.html">Back to Games ↑</a></div>
+        <p class="eyebrow reveal"><span></span> Case study · Isometric survival and camp management</p>
+        <h1 class="reveal">Manna</h1>
+        <p class="reveal">Forty Years in the Wilderness. Lead the Israelites as Moses, follow the Pillar and keep
+          twelve tribes alive on the journey.</p>
+        <div class="case-actions">
+          <a class="mini-button reveal" href="https://purna.github.io/manna/" target="_blank" rel="noopener">Play Manna ↗</a>
+          <a class="mini-button reveal" href="https://github.com/purna/manna" target="_blank" rel="noopener">View source ↗</a>
+          <a class="mini-button reveal" href="../../games.html">Back to Games ↑</a>
+        </div>
       </div>
     </section>
 
-    <nav class="catalogue-nav"><a href="#brief">Brief</a><a href="#game-tour">Game tour</a><a
-        href="#systems">Systems</a><a href="#tribes">Twelve tribes</a><a href="#stack">Stack</a></nav>
+    <nav class="catalogue-nav" aria-label="Case study">
+      <a href="#brief">The brief</a><a href="#game-tour">Gameplay and screenshots</a><a href="#stack">Technical approach</a>
+    </nav>
 
     <section class="studio-intro" id="brief">
       <div>
         <p class="eyebrow"><span></span> The brief</p>
-        <h2>A game,<br><em>not a commentary.</em></h2>
+        <h2>What should<br><em>each tribe give?</em></h2>
       </div>
-      <p>Mana turns the wilderness narrative of Exodus, Numbers and Deuteronomy into a survival sim you can actually
-        feel. The Pillar of Cloud leads you by day and becomes the Pillar of Fire by night, walking you from station to
-        station. Between them: manna quotas, dry waterskins, cold nights, restless tribes and a faith meter that
-        notices everything. The rule that shaped the whole build: keep it a game, not a commentary.</p>
+      <p>Manna turns the wilderness journey into a question of leadership. Moses has to stay fed, hydrated and warm
+        while the camp faces its own needs. The morning muster gives the player a decision with consequences by dusk.
+        Crews can gather food and water for immediate survival, or bring in materials to house families, grow flocks and
+        strengthen the camp.</p>
     </section>
 
-    <section class="case-list" id="game-tour">
-
-      <div class="case">
-        <div class="case-media">
-          <picture>
-            <source srcset="../../assets/images/games/mana.webp" type="image/webp"><img
-              src="../../assets/images/games/mana.webp"
-              alt="Manna v2 isometric edition title screen with the Exodus 13:21 intro and Begin the Exodus controls"
-              width="1440" height="900" loading="lazy">
-          </picture>
-        </div>
-        <div class="case-copy">
-          <span class="case-index">00 / Title</span>
-          <h2>Exodus 13:21,<br>played.</h2>
-          <p>The game opens on the verse that runs everything: "The LORD went before them by day in a pillar of cloud,
-            and by night in a pillar of fire." Choose a tribe, read its blessing, and begin the Exodus.</p>
-          <div class="case-actions"><a class="mini-button" href="https://purna.github.io/Mana/" target="_blank"
-              rel="noopener">Play v2 ↗</a></div>
-        </div>
-      </div>
-
-      <div class="case">
-        <div class="case-media">
-          <div class="tool-symbol" aria-hidden="true"
-            style="width:100%;height:100%;min-height:inherit;display:flex;align-items:center;justify-content:center;font-size:clamp(4rem,10vw,9rem)">☁</div>
-        </div>
-        <div class="case-copy">
-          <span class="case-index">01 / The Pillar</span>
-          <h2>Follow the<br>Pillar.</h2>
-          <p>The compass at the top of the screen tracks the Pillar of Cloud — your navigation, your schedule and your
-            destination in one. It stops at each station of the wilderness journey; arriving there on time is the
-            rhythm the whole game beats to.</p>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="tool-section" id="systems">
+    <section class="tool-section" id="game-tour">
       <div class="tool-section-head">
-        <h2>Core Systems</h2><span class="tool-count">Survival loop</span>
+        <h2>Gameplay and screenshots</h2>
       </div>
-      <div class="tool-grid">
+      <div class="tool-grid manna-tour">
         <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">◈</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Food</span>
-            <h3>Manna Quotas</h3>
-            <p>Manna appears each morning and the tribe has a quota to meet. Gather enough and the camp eats; fall
-              short and the deficit follows you into the next day.</p>
+          <a class="manna-shot" href="../../assets/images/games/manna-world.webp"
+            aria-label="View full screenshot: Follow the Pillar">
+            <img src="../../assets/images/games/manna-world.webp" alt="The Pillar of Cloud beside Mount Sinai, with the Tabernacle and survival HUD in view"
+              width="1280" height="720" loading="lazy">
+          </a>
+          <div class="tool-body">
+            <h3>Follow the Pillar</h3>
+            <p>Guide Moses through the isometric wilderness. Gather manna, refill the waterskin and watch hunger, thirst, warmth, energy and health. The compass points towards the Pillar of Cloud by day and the Pillar of Fire by night.</p>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">◐</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Water</span>
-            <h3>Waterskins &amp; Wells</h3>
-            <p>Water is carried, not found on demand: fill the waterskin at a water source, watch the charge meter, and
-              plan refills around the route. Bubbling water marks the wells worth finding.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">☀</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Warmth</span>
-            <h3>Warmth by Fire</h3>
-            <p>Nights are cold and warmth is a resource. Fires at camp — and at the Temple — restore warmth, and warm
-              water stretches a waterskin further.</p>
+          <a class="manna-shot" href="../../assets/images/games/manna-crews.webp"
+            aria-label="View full screenshot: Plan the day’s work">
+            <img src="../../assets/images/games/manna-crews.webp" alt="Morning muster with tribal crew assignments, projected dusk stores and construction estimates"
+              width="1280" height="720" loading="lazy">
+          </a>
+          <div class="tool-body">
+            <h3>Plan the day’s work</h3>
+            <p>Assign crews to gather manna, water, wood and stone, keep order or stand watch. Projected dusk stores show what the camp can afford. Each construction estimate assumes you spend the available materials on that one structure.</p>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">✦</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Faith</span>
-            <h3>Faith &amp; Sabbath</h3>
-            <p>Faith falls when the camp is neglected and rises when it is kept: the Sabbath restores faith, festivals
-              at the Temple lift it, and how you spend the surplus — Golden Calf, Bronze Serpent or trade — decides
-              which way it moves.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">☾</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Night</span>
-            <h3>Night Raids</h3>
-            <p>When the Pillar of Fire rises, danger rises with it. Survive the night raids, guard the camp, and meet
-              the choices that wait at nightfall — including confronting the Golden Calf.</p>
+          <a class="manna-shot" href="../../assets/images/games/manna-camp.webp"
+            aria-label="View full screenshot: Build for the tribes and the camp">
+            <img src="../../assets/images/games/manna-camp.webp" alt="Camp overview showing tribal population, flocks, shared stores and unrest"
+              width="1280" height="720" loading="lazy">
+          </a>
+          <div class="tool-body">
+            <h3>Build for the tribes and the camp</h3>
+            <p>Choose how much wood and stone each tribe contributes to shared stores. Use tents and pens to support families and flocks, and invest in grain stores, sentry posts and watchtowers to protect the camp. Taking too much can fuel unrest and hold back growth. Taking too little leaves the camp short of defences.</p>
           </div>
         </article>
         <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">⌛</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Time</span>
-            <h3>Twelve Months, Forty Years</h3>
-            <p>A full twelve-month calendar per year, with "Year 1 Complete" as the first real milestone — and the
-              wilderness stretching on beyond it.</p>
+          <a class="manna-shot" href="../../assets/images/games/manna-map.webp"
+            aria-label="View full screenshot: Find the next station">
+            <img src="../../assets/images/games/manna-map.webp" alt="Wilderness map with terrain legend, station progress and Mount Sinai selected as the next stop"
+              width="1280" height="720" loading="lazy">
+          </a>
+          <div class="tool-body">
+            <h3>Find the next station</h3>
+            <p>The map tracks eight stations and shows where Moses, the camp and the next stop are. Each station links the location to a passage from Scripture.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="tool-section" id="tribes">
-      <div class="tool-section-head">
-        <h2>Twelve Tribes, Twelve Playstyles</h2><span class="tool-count">Genesis 49</span>
+    <section class="studio-intro" id="stack">
+      <div>
+        <p class="eyebrow"><span></span> Technical approach</p>
+        <h2>One shared<br><em>campaign.</em></h2>
       </div>
-      <p class="holy-tools-intro">Each tribe is a playable archetype built directly from Jacob's blessing in Genesis 49
-        — the blessing is the balancing document. Speed, manna gathered, daily quota, drain and starting coin all come
-        from the tribe's data file.</p>
-      <div class="tribe-strip" aria-label="The twelve tribes">
-        <span><i style="background:#C0392B"></i>Reuben</span>
-        <span><i style="background:#8E44AD"></i>Simeon</span>
-        <span><i style="background:#2980B9"></i>Levi</span>
-        <span><i style="background:#F1C40F"></i>Judah</span>
-        <span><i style="background:#16A085"></i>Dan</span>
-        <span><i style="background:#27AE60"></i>Naphtali</span>
-        <span><i style="background:#D35400"></i>Gad</span>
-        <span><i style="background:#E67E22"></i>Asher</span>
-        <span><i style="background:#7F8C8D"></i>Issachar</span>
-        <span><i style="background:#34495E"></i>Zebulun</span>
-        <span><i style="background:#1ABC9C"></i>Joseph</span>
-        <span><i style="background:#922B21"></i>Benjamin</span>
-      </div>
-      <div class="tool-grid" style="margin-top:2.5rem">
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">⚡</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Archetype / Speed</span>
-            <h3>Naphtali — Hind Let Loose</h3>
-            <p>Fleetest of all tribes (fastest move speed in the data), yet fragile — pure speed, high drain, low
-              quota. For players who outrun their problems.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">⚖</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Archetype / Balanced</span>
-            <h3>Judah — Lion of Praise</h3>
-            <p>Strong and balanced. The recommended tribe for a first journey: steady gather, steady quota, steady
-              drain.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">❦</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Archetype / Abundance</span>
-            <h3>Joseph — Fruitful Bough</h3>
-            <p>"Blessed above all" — the richest manna yield and a generous quota. A forgiving start that still ends
-              the day asking for more.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">◆</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Archetype / Endurance</span>
-            <h3>Issachar — Strong Ass</h3>
-            <p>Endurance made flesh: the slowest mover with the lowest drain. A tank archetype for long, patient
-              routes.</p>
-          </div>
-        </article>
-      </div>
+      <p>The browser game uses Three.js and WebGL for the isometric world. Exploration, tribal work and camp
+        construction share the same campaign state, so crew assignments inform the projected stores and the structures
+        the player can afford. The public GitHub repository includes the live game source and earlier prototypes.</p>
     </section>
-
-    <section class="principles" id="impact">
-      <h2>By the numbers</h2>
-      <div class="impact-grid">
-        <div><strong>12</strong><small>Playable tribes</small></div>
-        <div><strong>12</strong><small>Months per year, in-game</small></div>
-        <div><strong>4</strong><small>Vitals to keep alive</small></div>
-        <div><strong>40</strong><small>Years of wilderness</small></div>
-      </div>
-      <div class="principle-grid" style="margin-top:4rem">
-        <div class="principle"><span>01 — Source</span>
-          <h3>Scripture as design doc</h3>
-          <p>Genesis 49 defines the tribes; Exodus 13:21 defines navigation. The text is the balance sheet.</p>
-        </div>
-        <div class="principle"><span>02 — Loop</span>
-          <h3>Day and night</h3>
-          <p>Gather by day under the Cloud, survive by night under the Fire. Every vital — water, warmth, stamina,
-            faith — is tested once per cycle.</p>
-        </div>
-        <div class="principle"><span>03 — Feel</span>
-          <h3>A game, not a commentary</h3>
-          <p>Nothing is explained at the player that the systems can't demonstrate. The wilderness teaches by being
-            hard.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="client-wall" id="stack">
-      <h2>Technical stack</h2>
-      <div class="client-list">
-        <span>Vanilla JS</span><span>Three.js</span><span>three.quarks</span><span>Blender → GLB props</span><span>GSAP</span><span>Howler.js</span><span>localForage</span><span>stats.js</span><span>JSON
-          data-driven tribes</span><span>Offline saves</span><span>Static hosting</span>
-      </div>
-      <div class="source-panel"><a href="https://purna.github.io/Mana/" target="_blank" rel="noopener">Play v2 ↗</a><a
-          href="https://github.com/purna/Mana" target="_blank" rel="noopener">View source ↗</a></div>
-    </section>
-
   </main>
   <footer class="site-footer" id="site-footer">
     <div class="footer-identity">
@@ -312,7 +152,7 @@
       <p>Independent creative technology studio<br>Brighton, UK</p>
     </div>
     <div class="footer-context">
-      <span>Case study — Mana</span>
+      <span>Case study — Manna</span>
       <a href="../../games.html">Back to Games ↑</a>
     </div>
     <nav class="footer-nav" aria-label="Footer">
