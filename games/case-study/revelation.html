@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="../../assets/css/pixelagent-catalogue.css">
   <link rel="stylesheet" href="../../assets/css/pixelagent-access.css">
   <link rel="stylesheet" href="../../assets/css/pixelagent-holy-tools.css">
+  <style>
+    .revelation-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+    .revelation-system-grid .holy-tool{display:flex;flex-direction:column}
+    .revelation-system-grid .holy-tool-image{height:auto;min-height:0;aspect-ratio:16/10}
+    #forge-tools .holy-tool{display:flex;flex-direction:column}
+    #forge-tools .holy-tool-copy{padding:1.5rem!important}
+    @media(max-width:760px){.revelation-system-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 
 <body>
@@ -98,68 +106,45 @@
 
     </section>
 
-    <section class="tool-section" id="systems">
+    <section class="tool-section holy-tools" id="systems">
       <div class="tool-section-head">
         <h2>Core Systems</h2><span class="tool-count">Play loop</span>
       </div>
-      <div class="tool-grid">
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">◎</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Puzzle</span>
+      <div class="revelation-system-grid">
+        <article class="holy-tool">
+          <a class="holy-tool-image" href="../../assets/images/games/revelation-puzzle.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: The Lost Love courtyard puzzle, with biblical reference, clues and answer controls">
+            <img src="../../assets/images/games/revelation-puzzle.jpg" alt="The Lost Love courtyard puzzle, with biblical reference, clues and answer controls" width="1440" height="900" loading="lazy">
+          </a>
+          <div class="holy-tool-copy"><span class="tool-status released">Engine / Puzzle</span>
             <h3>Courtyard Challenges</h3>
-            <p>Explore the environment, uncover clues, interact with objects and restore mechanisms to complete courtyard challenges.</p>
+            <p>Discover 28 courtyard challenges. Read the biblical reference, examine clues and solve interactive problems such as arranging restoration instructions in the correct order.</p>
           </div>
         </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">✦</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Progress</span>
-            <h3>Scrolls &amp; Objectives</h3>
-            <p>Scrolls to collect, objectives to complete, and a puzzle gate per level: solving unlocks the next. The
-              quest panel keeps the current goal on screen.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">◈</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / World</span>
-            <h3>Seeded Rooms</h3>
-            <p>Courts are populated by a seeded generator — deterministic per run, different between runs. Enemy
-              placement follows the same discipline: 1–4 Ember Imps scattered on clear ground in every room.</p>
+        <article class="holy-tool">
+          <a class="holy-tool-image" href="../../assets/images/games/revelation-courtyard.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Stone courtyard with arched passages, stairs and sword-and-shield equipment">
+            <img src="../../assets/images/games/revelation-courtyard.jpg" alt="Stone courtyard with arched passages, stairs and sword-and-shield equipment" width="1245" height="720" loading="lazy">
+          </a>
+          <div class="holy-tool-copy"><span class="tool-status released">Engine / World</span>
+            <h3>Courtyard Exploration</h3>
+            <p>Navigate stone passages, stairs and courtyards, discover clues and gather scrolls. The health and objectives HUD tracks progress during exploration.</p>
           </div>
         </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">♨</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Threat</span>
-            <h3>Ember Imps</h3>
-            <p>Small imps built from the Ash Demon model. They hurl stones that hurt — every dodge and every piece of
-              cover in a court exists because of them.</p>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">⌬</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Traversal</span>
-            <h3>Map &amp; Metroidvania</h3>
-            <p>Room progress is tracked on a map (`M`) in a metroidvania structure — rooms connect, gates unlock and
-              the generator can grow the whole thing into a connected world.</p>
+        <article class="holy-tool">
+          <a class="holy-tool-image" href="../../assets/images/games/revelation-map.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Kingdom map of Forgotten Village showing connected areas and challenge links">
+            <img src="../../assets/images/games/revelation-map.jpg" alt="Kingdom map of Forgotten Village showing connected areas and challenge links" width="1440" height="900" loading="lazy">
+          </a>
+          <div class="holy-tool-copy"><span class="tool-status released">Engine / Traversal</span>
+            <h3>Kingdom Map</h3>
+            <p>Open the kingdom map with M to see the current court, connected locations and available challenges. The Forgotten Village contains 14 unlocked areas.</p>
           </div>
         </article>
-        <article class="tool-card">
-          <div class="tool-media">
-            <div class="tool-symbol" aria-hidden="true">✎</div>
-          </div>
-          <div class="tool-body"><span class="tool-status released">Engine / Quest</span>
-            <h3>Quest System</h3>
-            <p>A data-driven quest layer gives each area a current instruction — from the tutorial's "Move and look
-              around" to collected-object chains — with its own proposal docs and HUD wiring.</p>
+        <article class="holy-tool">
+          <a class="holy-tool-image" href="../../assets/images/games/revelation-settings.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Game settings showing graphics, difficulty, camera shake and custom key bindings">
+            <img src="../../assets/images/games/revelation-settings.jpg" alt="Game settings showing graphics, difficulty, camera shake and custom key bindings" width="1440" height="900" loading="lazy">
+          </a>
+          <div class="holy-tool-copy"><span class="tool-status released">Engine / Accessibility</span>
+            <h3>Game Settings</h3>
+            <p>Adjust graphics quality, visual style, difficulty and camera shake. Customisable keyboard controls support different play preferences.</p>
           </div>
         </article>
       </div>
@@ -172,11 +157,9 @@
           <h2 id="forge-tools-title">The tools behind<br>the game.</h2>
         </div>
       </div>
-      <p class="holy-tools-intro">Revelation ships with its own workshop. The forges that built the shipped levels live
-        inside the game itself, and the pipeline that made the assets lives beside the code.</p>
+      <p class="holy-tools-intro">Revelation’s development workshop brings world building, puzzle design and the asset pipeline together. These tools are part of the development workflow; the public browser edition focuses on playing the game.</p>
       <div class="holy-tools-grid">
         <article class="holy-tool">
-          
           <div class="holy-tool-copy"><span class="tool-status released">In-game editor</span>
             <h3>Level Forge</h3>
             <p>Build rooms while the game is running. Objects take event-driven behaviours — interact, enter radius,
