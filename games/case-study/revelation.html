@@ -48,49 +48,51 @@
     <section class="studio-intro" id="brief">
       <div>
         <p class="eyebrow"><span></span> The idea</p>
-        <h2>Shoot to<br><em>solve.</em></h2>
+        <h2>Explore to<br><em>discover.</em></h2>
       </div>
-      <p>Revelation: Fallen started with a simple inversion: what if the gun in a first-person game was not the
-        answer, but the question? Every level is a shooting puzzle — your shot type matters, where it lands matters,
-        and the room reacts. Wrapped around that is a quiet expedition: collect scrolls, complete objectives, and
-        survive the courts where Ember Imps throw stones back. When the built-in levels run out, the game hands you
-        the editor that built them.</p>
+      <p>Revelation: The Last Kingdom is a first-person biblical adventure through seven distinct kingdoms. Equipped
+        with a sword and shield, players explore courtyards, discover clues, speak with characters, collect scrolls
+        and restore mechanisms. The journey unfolds through seven narrative quests inspired by the Seven Seals,
+        with 28 courtyard challenges and a traveller’s journal that tracks progress.</p>
     </section>
 
-    <section class="case-list" id="game-tour">
-
+    <section class="case-list" id="game-tour" aria-label="Current Revelation gameplay screenshots">
       <div class="case">
         <div class="case-media">
-          <picture>
-            <source srcset="../../assets/images/games/revelation.webp" type="image/webp"><img
-              src="../../assets/images/games/revelation.webp" alt="Revelation: Fallen courtyard at dusk with tower,
-              water pool and rising moon" width="1227" height="688" loading="lazy">
-          </picture>
+          <a class="game-screenshot" href="../../assets/images/games/revelation-sword-shield.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Sword and shield equipped in the stone courtyard at Bethlehem Court">
+            <img src="../../assets/images/games/revelation-sword-shield.jpg" alt="Sword and shield equipped in the stone courtyard at Bethlehem Court" width="1245" height="864" loading="lazy">
+          </a>
         </div>
         <div class="case-copy">
-          <span class="case-index">00 / Original courtyard prototype</span>
-          <h2>Rooms with<br>a mood.</h2>
-          <p>Every court is a composed space — towers, pools, crates and a low horizon under a dusk sky. Rooms are
-            generated from a seeded system, so each visit shuffles the furniture while keeping the silhouette of the
-            world.</p>
+          <span class="case-index">00 / First-person exploration</span>
+          <h2>Enter the<br>kingdom.</h2>
+          <p>Explore the ancient courtyard from a first-person perspective. Sword-and-shield equipment replaces the original prototype’s weapon, while the HUD tracks health, scrolls, objectives and seal progress.</p>
         </div>
       </div>
 
       <div class="case">
         <div class="case-media">
-          <picture>
-            <source srcset="../../assets/images/games/revelation-hud.webp" type="image/webp"><img
-              src="../../assets/images/games/revelation-hud.webp"
-              alt="Revelation: Fallen HUD with play controls, shot type selector, quest panel and forge buttons"
-              width="1440" height="864" loading="lazy">
-          </picture>
+          <a class="game-screenshot" href="../../assets/images/games/revelation-journal.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Traveller’s journal displaying Bethlehem Court objectives and the Seven Seals">
+            <img src="../../assets/images/games/revelation-journal.jpg" alt="Traveller’s journal displaying Bethlehem Court objectives and the Seven Seals" width="1245" height="864" loading="lazy">
+          </a>
         </div>
         <div class="case-copy">
-          <span class="case-index">01 / Earlier desktop HUD &amp; controls</span>
-          <h2>One bar.<br>Everything.</h2>
-          <p>The earlier desktop prototype used a single top bar to run the game: play, level select, shot type, sound, respawn and pause. The quest panel
-            tracks shots, scrolls and objectives, the map is one key away — <kbd>M</kbd> — and <kbd>Esc</kbd> frees the cursor for the
-            tools. WASD move · mouse aim · click shoot · space jump.</p>
+          <span class="case-index">01 / Traveller’s journal</span>
+          <h2>Follow the<br>Seven Seals.</h2>
+          <p>The journal records the current narrative quest, biblical reference, objectives and progress across the seven seals. Gather keepsakes, speak with villagers and restore the mechanisms you discover.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-media">
+          <a class="game-screenshot" href="../../assets/images/games/revelation-kingdoms.jpg" target="_blank" rel="noopener" aria-label="View full screenshot: Kingdom selection screen with seven environments and locked progression">
+            <img src="../../assets/images/games/revelation-kingdoms.jpg" alt="Kingdom selection screen with seven environments and locked progression" width="1245" height="864" loading="lazy">
+          </a>
+        </div>
+        <div class="case-copy">
+          <span class="case-index">02 / Kingdom progression</span>
+          <h2>Seven distinct<br>kingdoms.</h2>
+          <p>Journey from the Forgotten Village through Whispering Woods, Golden City, Mirror Lake, Frozen Mountains and Shadow Citadel to the Everlasting Kingdom. New kingdoms unlock as you progress.</p>
         </div>
       </div>
 
@@ -106,9 +108,8 @@
             <div class="tool-symbol" aria-hidden="true">◎</div>
           </div>
           <div class="tool-body"><span class="tool-status released">Engine / Puzzle</span>
-            <h3>Shooting Puzzles</h3>
-            <p>Every level is solved with the weapon, not against it. Shot types are swappable — balls and more — and
-              targets react to what hits them, where and in what order.</p>
+            <h3>Courtyard Challenges</h3>
+            <p>Explore the environment, uncover clues, interact with objects and restore mechanisms to complete courtyard challenges.</p>
           </div>
         </article>
         <article class="tool-card">
@@ -175,11 +176,7 @@
         inside the game itself, and the pipeline that made the assets lives beside the code.</p>
       <div class="holy-tools-grid">
         <article class="holy-tool">
-          <a class="holy-tool-image" href="../../assets/images/games/revelation-hud.webp" target="_blank" rel="noopener"
-            aria-label="View full screenshot: the forge menu inside Revelation: Fallen"><img
-              src="../../assets/images/games/revelation-hud.webp"
-              alt="Revelation: Fallen menu showing Level Forge, Metroidvania Gen, Puzzle Forge and Level Puzzle buttons"
-              width="1440" height="864" loading="lazy"></a>
+          
           <div class="holy-tool-copy"><span class="tool-status released">In-game editor</span>
             <h3>Level Forge</h3>
             <p>Build rooms while the game is running. Objects take event-driven behaviours — interact, enter radius,
@@ -197,7 +194,7 @@
         <article class="holy-tool">
           <div class="holy-tool-copy" style="padding:0"><span class="tool-status released">Puzzle authoring</span>
             <h3>Puzzle Forge</h3>
-            <p>Author and iterate shooting puzzles without touching code, and test them immediately through the Level
+            <p>Author and iterate courtyard puzzles without touching code, and test them immediately through the Level
               Puzzle runner.</p>
           </div>
         </article>
@@ -285,8 +282,8 @@
       </div>
       <div class="principle-grid" style="margin-top:4rem">
         <div class="principle"><span>01 — Idea</span>
-          <h3>The gun is the puzzle</h3>
-          <p>First-person shooting reframed as problem solving — shot type, placement and sequence over reflexes.</p>
+          <h3>Discovery drives the journey</h3>
+          <p>First-person exploration, story-led objectives and environmental problem solving.</p>
         </div>
         <div class="principle"><span>02 — Craft</span>
           <h3>Tools ship with the game</h3>
